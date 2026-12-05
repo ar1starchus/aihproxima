@@ -75,7 +75,7 @@ def predicted_risk_figure(
             ],
             zmin=0,
             zmax=1,
-            colorbar=dict(title="Model score", titleside="right"),
+            colorbar=dict(title=dict(text="Model score", side="right")),
             hovertemplate="y=%{y}<br>x=%{x}<br>score=%{z:.3f}<extra></extra>",
         )
     )
@@ -94,7 +94,7 @@ def uncertainty_figure(uncertainty: np.ndarray) -> go.Figure:
                 [0.7, "#a78bfa"],
                 [1.0, "#f472b6"],
             ],
-            colorbar=dict(title="Uncertainty", titleside="right"),
+            colorbar=dict(title=dict(text="Uncertainty", side="right")),
             hovertemplate="y=%{y}<br>x=%{x}<br>uncertainty=%{z:.3f}<extra></extra>",
         )
     )

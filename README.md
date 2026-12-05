@@ -21,15 +21,24 @@ streamlit run app.py
 - **ML developer:** trains models (e.g. Google Colab) and exports `.npz` grids + `models/metrics.json`.
 - **Frontend / product:** this Streamlit app — works with synthetic `demo/*.npz` until real artifacts arrive.
 
-Drop real artifacts into `artifacts/` (create the folder if needed). The UI prefers listing both `artifacts/` and `demo/` samples.
+## ML handoff (Codex / teammate)
 
-## Data contract
+When training is done, follow **[ML_INTEGRATION.md](ML_INTEGRATION.md)**.
+
+Short version:
+
+1. Put real scenarios into `artifacts/*.npz` (64×64 contract).
+2. Replace `models/metrics.json` with measured metrics only.
+3. Set `is_synthetic=false` on real cases.
+4. Run `streamlit run app.py` and verify maps + Model Evaluation.
+
+## Data contract (summary)
 
 Each NPZ should contain 64×64 arrays:
 
 `current_fire`, `predicted_risk`, `actual_fire`, `population`, `wind_speed`, `wind_direction`, `elevation`, `vegetation`
 
-Optional: `uncertainty`, plus metadata `population_units`, `cell_area_km2`, `is_synthetic`, `scenario_name`.
+Optional: `uncertainty`, plus metadata `population_units`, `cell_area_km2`, `is_synthetic`, `scenario_name`, bbox fields for a future geo map.
 
 ## Important
 
@@ -42,9 +51,18 @@ Optional: `uncertainty`, plus metadata `population_units`, `cell_area_km2`, `is_
 
 ```text
 app.py
+ML_INTEGRATION.md  # plug-in guide for ML / Codex
 frontend/          # dashboard, maps, charts, explanations
 core/              # risk, population, recommendations, validation
 demo/              # synthetic NPZ samples + generator
 models/metrics.json
-artifacts/         # optional real ML exports (gitignored if empty)
+artifacts/         # real ML exports (local *.npz gitignored by default)
+```
+
+## Windows note
+
+If PowerShell blocks `Activate.ps1`, run without activating:
+
+```powershell
+.\.venv\Scripts\streamlit.exe run app.py
 ```
