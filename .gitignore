@@ -1,0 +1,30 @@
+# Personal / local-only
+FRONTEND_SPEC.md
+*.local.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Streamlit / caches
+.streamlit/secrets.toml
+*.log
+.cache/
+
+# Real ML drops (keep folder via .gitkeep)
+artifacts/*
+!artifacts/.gitkeep

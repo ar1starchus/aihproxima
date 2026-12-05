@@ -1,0 +1,15 @@
+{
+  "note": "Placeholder contract file. Replace with real experimental results from the ML developer. Do not invent scores.",
+  "scores_are_calibrated": false,
+  "classification_threshold": null,
+  "models": {
+    "persistence": {},
+    "basic_xgboost": {},
+    "spatial_xgboost": {}
+  },
+  "feature_importance": {},
+  "dataset_split": null,
+  "forecast_limitations": "Research prototype. Not an officially certified emergency warning system.",
+  "best_model": null,
+  "best_model_metric": null
+}
